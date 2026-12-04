@@ -7,13 +7,15 @@
   <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-  <div id="messages"></div>
+  <div id="chat">
+    <div id="messages"></div>
 
-  <form id="chat-form">
-    <input id="message-input" type="text" placeholder="Type a message..."
-           autocomplete="off" maxlength="1000" autofocus>
-    <button id="send-button" type="submit">Send</button>
-  </form>
+    <form id="chat-form">
+      <input id="message-input" type="text" placeholder="Type a message..."
+             autocomplete="off" maxlength="1000" autofocus>
+      <button id="send-button" type="submit">Send</button>
+    </form>
+  </div>
 
   <script src="/static/app.js"></script>
 </body>
