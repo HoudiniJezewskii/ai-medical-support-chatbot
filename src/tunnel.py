@@ -56,7 +56,7 @@ def wait_until_reachable(url, timeout=90):
     return False
  
  
-def start_tunnel(port=8000, timeout=45, ready_timeout=90):
+def start_tunnel(port=8000, timeout=45, ready_timeout=200):
     """Open a tunnel to localhost:<port>.
  
     Returns (process, public_url). Stop it later with: process.terminate()
@@ -73,7 +73,7 @@ def start_tunnel(port=8000, timeout=45, ready_timeout=90):
     log_lines = []
  
     def read_output():
-        # Keep reading so cloudflareds output pipe never fills and freezes it.
+        # Keep reading so cloudflareds output pipe never fills and freezes it
         for line in process.stdout:
             log_lines.append(line.strip())
             if found["url"] is None:
