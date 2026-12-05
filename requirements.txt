@@ -25,3 +25,11 @@ requests
 beautifulsoup4
 
 sentence-transformers
+
+# ---------------------------------------------------------------
+# Web server (used in src/server.py)
+# ---------------------------------------------------------------
+
+fastapi
+
+uvicorn
