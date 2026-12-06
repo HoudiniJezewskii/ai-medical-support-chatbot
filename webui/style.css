@@ -7,11 +7,11 @@
   --muted: #8b8f98;
   --radius: 12px;
 }
- 
+
 * {
   box-sizing: border-box;
 }
- 
+
 body {
   margin: 0;
   height: 100dvh;
@@ -21,7 +21,7 @@ body {
   font-family: system-ui, sans-serif;
   font-size: 16px;
 }
- 
+
 /* The outlined frame around the whole conversation */
 #chat {
   height: 100%;
@@ -34,7 +34,7 @@ body {
   border-radius: var(--radius);
   overflow: hidden;
 }
- 
+
 /* Message list: fills the frame and scrolls */
 #messages {
   flex: 1;
@@ -45,14 +45,14 @@ body {
   padding: 24px;
   scrollbar-color: var(--border) transparent;
 }
- 
+
 .message {
   line-height: 1.6;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
- 
-/* user messages: a bubble pushed to the right edge */
+
+/* Your messages: a bubble pushed to the right edge */
 .message.user {
   align-self: flex-end;
   max-width: 75%;
@@ -61,17 +61,37 @@ body {
   border: 1px solid var(--border);
   border-radius: var(--radius);
 }
- 
+
 /* Bot replies: plain text on the left, no bubble */
 .message.bot {
   align-self: flex-start;
   max-width: 100%;
 }
- 
+
+/* Source links under a bot reply */
+.sources {
+  margin-top: 12px;
+  font-size: 14px;
+  color: var(--muted);
+  white-space: normal;
+}
+
+.sources a {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.sources a:hover {
+  color: var(--text);
+}
+
 .message.thinking {
   color: var(--muted);
 }
- 
+
 /* Input row: pinned to the bottom of the frame */
 #chat-form {
   display: flex;
@@ -79,7 +99,7 @@ body {
   padding: 12px 16px;
   border-top: 1px solid var(--border);
 }
- 
+
 #message-input {
   flex: 1;
   padding: 10px 14px;
@@ -87,14 +107,14 @@ body {
   border-radius: var(--radius);
   background: var(--bg);
   color: var(--text);
-  font-size: 16px;
+  font-size: 16px; /* 16px stops iOS from zooming on focus */
 }
- 
+
 #message-input:focus {
   outline: none;
   border-color: var(--muted);
 }
- 
+
 #send-button {
   padding: 10px 18px;
   border: none;
@@ -105,29 +125,28 @@ body {
   font-weight: 600;
   cursor: pointer;
 }
- 
+
 #send-button:disabled {
   opacity: 0.4;
   cursor: default;
 }
- 
+
 /* Phones: use the whole screen, no outer margin or frame corners */
 @media (max-width: 600px) {
   body {
     padding: 0;
   }
- 
+
   #chat {
     border: none;
     border-radius: 0;
   }
- 
+
   #messages {
     padding: 16px;
   }
- 
+
   .message.user {
     max-width: 85%;
   }
 }
- 
